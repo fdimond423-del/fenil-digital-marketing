@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Firebase / Hosting caches
+.firebase/
+firebase-debug*.log
+.vercel/
+.netlify/
+
+# Verification & editor temp files
+.playwright-mcp/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
