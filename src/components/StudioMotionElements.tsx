@@ -12,7 +12,24 @@ export function usePointerTilt(
 ) {
   useEffect(() => {
     const el = ref.current;
-    if (!el || !canHover()) return;
+    if (!el) return;
+
+    // Touch / mobile ambient ScrollTrigger rim-glow sweep so mobile cards look dynamic too
+    if (!canHover()) {
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          el,
+          { '--mx': '18%', '--my': '14%' },
+          {
+            '--mx': '82%',
+            '--my': '28%',
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top 92%', end: 'bottom 15%', scrub: 0.6 },
+          },
+        );
+      }, el);
+      return () => ctx.revert();
+    }
 
     if (enabled) gsap.set(el, { transformPerspective: 960 });
     const rx = enabled ? gsap.quickTo(el, 'rotationX', { duration: 0.45, ease: 'power3.out' }) : null;

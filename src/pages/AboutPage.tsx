@@ -110,7 +110,7 @@ export function AboutPage() {
 
         {/* Animated Credentials Counter Strip */}
         <section className="js-reveal-band" style={{ borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)', paddingBlock: '38px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))', gap: '24px' }}>
             {SITE.stats.map((s) => (
               <div key={s.label} className="js-reveal-item" style={{ display: 'grid', gap: '4px' }}>
                 <div className="display" style={{ fontSize: 'clamp(30px, 4vw, 46px)', color: 'var(--accent-bright)' }}>
@@ -141,7 +141,7 @@ export function AboutPage() {
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '18px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '18px' }}>
             {SITE.founderSkills.map((grp) => (
               <TiltGlassCard key={grp.group} className="js-reveal-item" style={{ padding: '26px', borderRadius: 'var(--radius-m)' }}>
                 <div style={{ display: 'grid', gap: '14px', alignContent: 'start' }}>
@@ -167,7 +167,7 @@ export function AboutPage() {
               <h2 className="display" style={{ fontSize: 'clamp(24px, 3vw, 34px)' }}>
                 Explore All 16 Specialized Service Pages
               </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '24px' }}>
                 <div>
                   <h3 style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-bright)', marginBottom: '10px' }}>
                     IT ENGINEERING (8 PAGES)

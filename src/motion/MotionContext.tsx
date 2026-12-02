@@ -7,6 +7,7 @@ import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger, Flip, MotionPathPlugin);
 gsap.defaults({ overwrite: 'auto' });
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export { gsap, ScrollTrigger, Flip, MotionPathPlugin };
 
@@ -41,7 +42,18 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+
+    let active = true;
+    const refreshTimer = window.setTimeout(() => {
+      if (active) ScrollTrigger.refresh();
+    }, 320);
+    document.fonts?.ready?.then(() => {
+      if (active) ScrollTrigger.refresh();
+    });
+
     return () => {
+      active = false;
+      window.clearTimeout(refreshTimer);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

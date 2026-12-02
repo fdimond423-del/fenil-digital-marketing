@@ -100,20 +100,22 @@ export function ExpandStoryBand() {
       );
       gsap.fromTo(
         leftW,
-        { x: 0 },
+        { x: '4vw', scale: 0.92 },
         {
-          x: '-6vw',
+          x: '-3vw',
+          scale: 1,
           ease: 'none',
-          scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom 35%', scrub: 0.5 },
+          scrollTrigger: { trigger: sec, start: 'top 78%', end: 'bottom 35%', scrub: 0.5 },
         },
       );
       gsap.fromTo(
         rightW,
-        { x: 0 },
+        { x: '-4vw', scale: 0.92 },
         {
-          x: '6vw',
+          x: '3vw',
+          scale: 1,
           ease: 'none',
-          scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom 35%', scrub: 0.5 },
+          scrollTrigger: { trigger: sec, start: 'top 78%', end: 'bottom 35%', scrub: 0.5 },
         },
       );
       gsap.fromTo(
@@ -175,12 +177,14 @@ export function ExpandStoryBand() {
           zIndex: 2,
           display: 'flex',
           alignItems: 'baseline',
-          gap: 'clamp(16px, 3.6vw, 48px)',
-          fontSize: 'clamp(34px, 7.2vw, 108px)',
+          justifyContent: 'center',
+          gap: 'clamp(10px, 3vw, 48px)',
+          fontSize: 'clamp(28px, 7.8vw, 108px)',
           lineHeight: 0.98,
           color: 'var(--text-pure)',
           pointerEvents: 'none',
           whiteSpace: 'nowrap',
+          maxWidth: '100%',
         }}
       >
         <span
@@ -308,9 +312,10 @@ export function HoverRevealCapabilities() {
   const spotlightItems = SERVICES.slice(0, 8);
 
   return (
-    <section style={{ paddingBlock: 'clamp(64px, 9vw, 108px)', position: 'relative' }}>
+    <section className="js-reveal-band" style={{ paddingBlock: 'clamp(64px, 9vw, 108px)', position: 'relative' }}>
       <div className="container">
         <div
+          className="js-reveal-item"
           style={{
             marginBottom: '28px',
             display: 'flex',
@@ -321,7 +326,7 @@ export function HoverRevealCapabilities() {
           }}
         >
           <div>
-            <span className="eyebrow">Quick Index · Hover to Preview</span>
+            <span className="eyebrow">Quick Index · Preview &amp; Launch</span>
             <h2 className="display" style={{ fontSize: 'clamp(28px, 3.6vw, 44px)', marginTop: '10px' }}>
               Specialized Disciplines at a Glance
             </h2>
@@ -347,12 +352,12 @@ export function HoverRevealCapabilities() {
             <Link
               key={item.slug}
               to={`/services/${item.slug}`}
-              className="fdm-reveal-row"
+              className="fdm-reveal-row js-reveal-item"
               onMouseEnter={() => setHovered(item)}
               onFocus={() => setHovered(item)}
             >
               <ServiceIcon name={item.iconName} size={20} />
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '8px 18px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '8px 18px', minWidth: 0 }}>
                 <span style={{ fontSize: 'clamp(16px, 1.9vw, 21px)', fontWeight: 700, color: 'var(--text-pure)' }}>
                   {item.title}
                 </span>
@@ -440,11 +445,33 @@ const DRIFT_COLS = [
   ],
 ];
 
-export function DriftingStandardsColumns() {
+function SpecDriftCard({ k, v, d }: { k: string; v: string; d: string }) {
   return (
-    <section style={{ paddingBlock: 'clamp(72px, 10vw, 112px)', borderTop: '1px solid var(--border-subtle)' }}>
+    <div
+      className="glass-panel"
+      style={{
+        padding: '24px',
+        borderRadius: 'var(--radius-m)',
+        display: 'grid',
+        gap: '8px',
+      }}
+    >
+      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-bright)' }}>
+        {k}
+      </span>
+      <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--text-pure)' }}>{v}</div>
+      <p style={{ fontSize: '13.5px', color: 'var(--text-muted)' }}>{d}</p>
+    </div>
+  );
+}
+
+export function DriftingStandardsColumns() {
+  const mobileExtra = [...DRIFT_COLS[1], ...DRIFT_COLS[2]];
+
+  return (
+    <section className="js-reveal-band" style={{ paddingBlock: 'clamp(72px, 10vw, 112px)', borderTop: '1px solid var(--border-subtle)' }}>
       <div className="container" style={{ display: 'grid', gap: '36px' }}>
-        <div style={{ maxWidth: '680px' }}>
+        <div className="js-reveal-item" style={{ maxWidth: '680px' }}>
           <span className="eyebrow">Engineering &amp; Growth Standards</span>
           <h2 className="display" style={{ fontSize: 'clamp(28px, 3.8vw, 46px)', marginTop: '12px' }}>
             Every Layer Built to Studio Specification.
@@ -458,22 +485,18 @@ export function DriftingStandardsColumns() {
                 className="fdm-drift-track"
                 style={{ '--col-dur': `${26 + ci * 7}s` } as React.CSSProperties}
               >
-                {[...cards, ...cards].map((c, idx) => (
-                  <div
-                    key={idx}
-                    className="glass-panel"
-                    style={{
-                      padding: '24px',
-                      borderRadius: 'var(--radius-m)',
-                      display: 'grid',
-                      gap: '8px',
-                    }}
-                  >
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-bright)' }}>
-                      {c.k}
-                    </span>
-                    <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--text-pure)' }}>{c.v}</div>
-                    <p style={{ fontSize: '13.5px', color: 'var(--text-muted)' }}>{c.d}</p>
+                {[0, 1].map((dup) => (
+                  <div key={dup} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    {cards.map((c) => (
+                      <SpecDriftCard key={`${dup}-${c.k}`} {...c} />
+                    ))}
+                    {ci === 0 && (
+                      <div className="fdm-drift-mobile-only">
+                        {mobileExtra.map((c) => (
+                          <SpecDriftCard key={`${dup}-mob-${c.k}`} {...c} />
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

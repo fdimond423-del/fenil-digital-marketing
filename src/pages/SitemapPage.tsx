@@ -38,7 +38,7 @@ export function SitemapPage() {
         </div>
 
         {/* Live Telemetry Counters */}
-        <section className="js-reveal-band" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
+        <section className="js-reveal-band" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '16px' }}>
           <TiltGlassCard className="js-reveal-item" style={{ padding: '20px 24px', borderRadius: 'var(--radius-m)' }}>
             <div className="display" style={{ fontSize: '34px', color: 'var(--accent-bright)' }}>
               <SpringCounter to={21} />
@@ -60,7 +60,7 @@ export function SitemapPage() {
         </section>
 
         {/* All 21 Internal Routes (3D Tilt Spotlight Panels) */}
-        <section className="js-reveal-band" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+        <section className="js-reveal-band" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px' }}>
           <TiltGlassCard className="js-reveal-item" style={{ padding: '24px', borderRadius: 'var(--radius-m)' }}>
             <div style={{ display: 'grid', gap: '4px', alignContent: 'start' }}>
               <h2 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--accent-bright)', marginBottom: '8px' }}>Core Pages (5)</h2>
@@ -120,7 +120,7 @@ export function SitemapPage() {
         {/* External Standards */}
         <section className="js-reveal-band" style={{ display: 'grid', gap: '14px' }}>
           <h2 className="js-reveal-item" style={{ fontSize: '20px', fontWeight: 700 }}>External Authority Links</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '12px' }}>
             {SITE.authorityExternalLinks.map((ext) => (
               <a
                 key={ext.url}

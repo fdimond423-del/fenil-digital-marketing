@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { gsap } from '../motion/MotionContext';
@@ -49,6 +49,7 @@ const SLIDES = [
 export function PinnedShowcaseDeck() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
@@ -74,8 +75,44 @@ export function PinnedShowcaseDeck() {
       });
     });
 
+    mm.add('(max-width: 767px)', () => {
+      const cards = track.querySelectorAll('.fdm-deck-card');
+      gsap.from(cards, {
+        y: 28,
+        rotationY: -8,
+        scale: 0.94,
+        transformPerspective: 900,
+        autoAlpha: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity,visibility',
+        scrollTrigger: { trigger: wrap, start: 'top 82%', once: true },
+      });
+    });
+
     return () => mm.revert();
   }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const onScroll = () => {
+      const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+      const ratio = track.scrollLeft / maxScroll;
+      setActiveIdx(Math.min(SLIDES.length - 1, Math.max(0, Math.round(ratio * (SLIDES.length - 1)))));
+    };
+    track.addEventListener('scroll', onScroll, { passive: true });
+    return () => track.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToSlide = (idx: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const cards = track.querySelectorAll<HTMLElement>('.fdm-deck-card');
+    cards[idx]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    setActiveIdx(idx);
+  };
 
   return (
     <section
@@ -83,7 +120,7 @@ export function PinnedShowcaseDeck() {
       aria-label="FDM Flagship Capabilities Deck"
       style={{
         position: 'relative',
-        minHeight: 'clamp(540px, 92svh, 880px)',
+        minHeight: 'clamp(500px, 84svh, 880px)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -91,12 +128,12 @@ export function PinnedShowcaseDeck() {
         background: 'radial-gradient(80% 70% at 50% 0%, rgba(255, 122, 0, 0.08), #070609 70%)',
         borderTop: '1px solid var(--border-subtle)',
         borderBottom: '1px solid var(--border-subtle)',
-        paddingBlock: '64px',
+        paddingBlock: 'clamp(48px, 8vw, 64px)',
       }}
     >
-      <div className="container" style={{ marginBottom: '32px' }}>
+      <div className="container" style={{ marginBottom: '28px' }}>
         <span className="eyebrow">Flagship Systems · Scroll or Swipe</span>
-        <h2 className="display" style={{ fontSize: 'clamp(30px, 4vw, 50px)', marginTop: '10px' }}>
+        <h2 className="display" style={{ fontSize: 'clamp(28px, 4vw, 50px)', marginTop: '10px' }}>
           Five Engines. One Studio.
         </h2>
       </div>
@@ -106,9 +143,9 @@ export function PinnedShowcaseDeck() {
         className="fdm-deck-track"
         style={{
           display: 'flex',
-          gap: '22px',
+          gap: '18px',
           paddingLeft: 'var(--gutter)',
-          paddingRight: '40px',
+          paddingRight: 'var(--gutter)',
           willChange: 'transform',
         }}
       >
@@ -116,12 +153,12 @@ export function PinnedShowcaseDeck() {
           <Link
             key={s.slug}
             to={s.slug}
-            className="glass-panel fdm-deck-card"
+            className="glass-panel spotlight-panel fdm-deck-card"
             style={{
               flex: '0 0 auto',
-              width: 'min(420px, 82vw)',
-              minHeight: '330px',
-              padding: '32px',
+              width: 'min(420px, calc(100vw - 44px))',
+              minHeight: '320px',
+              padding: 'clamp(22px, 4vw, 32px)',
               borderRadius: 'var(--radius-l)',
               borderColor: 'var(--accent-border)',
               textDecoration: 'none',
@@ -133,7 +170,7 @@ export function PinnedShowcaseDeck() {
               boxShadow: '0 24px 60px rgba(0, 0, 0, 0.6)',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-bright)' }}>
                 {s.num} / {s.tag}
               </span>
@@ -154,29 +191,76 @@ export function PinnedShowcaseDeck() {
             </div>
 
             <div style={{ display: 'grid', gap: '12px' }}>
-              <h3 className="display" style={{ fontSize: 'clamp(22px, 2.3vw, 28px)', lineHeight: 1.12 }}>
+              <h3 className="display" style={{ fontSize: 'clamp(20px, 2.3vw, 28px)', lineHeight: 1.12 }}>
                 {s.title}
               </h3>
               <p style={{ fontSize: '14.5px', color: 'var(--text-muted)' }}>{s.desc}</p>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, color: 'var(--accent-bright)', fontSize: '14px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, color: 'var(--accent-bright)', fontSize: '14px', minHeight: '44px' }}>
               Inspect Blueprint <ArrowUpRight size={16} />
             </div>
           </Link>
         ))}
       </div>
 
+      {/* Mobile Swipe Dots Navigation */}
+      <div className="fdm-deck-dots container" role="tablist" aria-label="Select flagship card">
+        {SLIDES.map((s, idx) => (
+          <button
+            key={s.num}
+            type="button"
+            role="tab"
+            aria-selected={activeIdx === idx}
+            aria-label={`View ${s.title}`}
+            onClick={() => scrollToSlide(idx)}
+            className={`fdm-deck-dot${activeIdx === idx ? ' is-active' : ''}`}
+          >
+            <span>{s.num}</span>
+          </button>
+        ))}
+      </div>
+
       <style>{`
+        .fdm-deck-dots {
+          display: none;
+          align-items: center;
+          gap: 8px;
+          margin-top: 18px;
+        }
+        .fdm-deck-dot {
+          min-width: 44px;
+          min-height: 44px;
+          border-radius: 999px;
+          border: 1px solid var(--border-subtle);
+          background: rgba(255, 255, 255, 0.04);
+          font-family: var(--font-mono);
+          font-size: 11px;
+          color: var(--text-muted);
+          cursor: pointer;
+          transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+        }
+        .fdm-deck-dot.is-active {
+          border-color: var(--accent-border);
+          background: rgba(255, 122, 0, 0.16);
+          color: var(--accent-bright);
+        }
         @media (max-width: 767px) {
           .fdm-deck-track {
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             padding-bottom: 12px;
             -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+          }
+          .fdm-deck-track::-webkit-scrollbar {
+            display: none;
           }
           .fdm-deck-card {
             scroll-snap-align: center;
+          }
+          .fdm-deck-dots {
+            display: flex;
           }
         }
         @media (min-width: 768px) {

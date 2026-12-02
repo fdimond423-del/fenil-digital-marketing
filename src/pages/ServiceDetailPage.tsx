@@ -188,7 +188,7 @@ export function ServiceDetailPage() {
 
           <ExecutionSnakeSvg />
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '16px' }}>
             {service.process.map((step, i) => (
               <TiltGlassCard key={step.title} className="js-reveal-item" style={{ padding: '24px', borderRadius: 'var(--radius-m)' }}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-bright)', marginBottom: '8px' }}>
@@ -246,7 +246,7 @@ export function ServiceDetailPage() {
               View All 16 Services <ArrowRight size={15} />
             </Link>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
             {related.map((rel) => (
               <TiltServiceCard key={rel.slug} to={`/services/${rel.slug}`} className="js-reveal-item">
                 <div style={{ position: 'relative', zIndex: 1, display: 'grid', gap: '10px' }}>

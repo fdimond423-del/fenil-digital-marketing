@@ -84,7 +84,7 @@ export function ServicesHubPage() {
         </div>
 
         {/* Live Telemetry Summary Strip */}
-        <div className="js-reveal-band" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
+        <div className="js-reveal-band" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '16px' }}>
           <TiltGlassCard className="js-reveal-item" style={{ padding: '20px 24px', borderRadius: 'var(--radius-m)' }}>
             <div className="display" style={{ fontSize: '34px', color: 'var(--accent-bright)' }}>
               <SpringCounter to={SERVICES.length} />
@@ -150,7 +150,7 @@ export function ServicesHubPage() {
 
         {/* 3D Tilt + GSAP Flip Service Cards */}
         {filtered.length > 0 ? (
-          <div ref={gridRef} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(295px, 1fr))', gap: '18px' }}>
+          <div ref={gridRef} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 295px), 1fr))', gap: '18px' }}>
             {filtered.map((s) => (
               <TiltServiceCard key={s.slug} to={`/services/${s.slug}`}>
                 <div style={{ position: 'relative', zIndex: 1, display: 'grid', gap: '14px' }}>

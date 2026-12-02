@@ -19,7 +19,7 @@ import {
 } from '../components/MotionPrimitives';
 import { PageSeo } from '../components/PageSeo';
 import { ServiceIcon } from '../components/ServiceIcon';
-import { ExecutionSnakeSvg, SolarOrbCrest } from '../components/StudioMotionElements';
+import { ExecutionSnakeSvg, SolarOrbCrest, TiltGlassCard } from '../components/StudioMotionElements';
 
 export function HomePage() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -36,10 +36,27 @@ export function HomePage() {
   const [filter, setFilter] = useState<'all' | ServiceCategory>('all');
   const [previewService, setPreviewService] = useState<ServiceItem | null>(null);
 
-  // 3D Gyroscope mouse tilt + depth parallax on Hero right showcase
+  // 3D Gyroscope mouse tilt on desktop OR smooth autonomous 3D hover float on mobile touchscreens
   useEffect(() => {
     const stage = heroStageRef.current;
-    if (!stage || !canHover()) return;
+    if (!stage) return;
+
+    if (!canHover()) {
+      const tween = gsap.to(stage, {
+        y: -8,
+        rotationY: 4.5,
+        rotationX: -2.5,
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+      return () => {
+        tween.kill();
+        gsap.set(stage, { clearProps: 'transform' });
+      };
+    }
+
     const qx = gsap.quickTo(stage, 'x', { duration: 0.9, ease: 'power3.out' });
     const qy = gsap.quickTo(stage, 'y', { duration: 0.9, ease: 'power3.out' });
     const rx = gsap.quickTo(stage, 'rotationX', { duration: 0.85, ease: 'power3.out' });
@@ -129,9 +146,9 @@ export function HomePage() {
         ref={heroSecRef}
         style={{
           position: 'relative',
-          minHeight: '100svh',
-          paddingTop: 'calc(var(--nav-h) + 32px)',
-          paddingBottom: '72px',
+          minHeight: 'clamp(580px, 94svh, 920px)',
+          paddingTop: 'calc(var(--nav-h) + clamp(20px, 4vw, 36px))',
+          paddingBottom: 'clamp(44px, 7vw, 72px)',
           display: 'flex',
           alignItems: 'center',
           overflow: 'clip',
@@ -147,16 +164,16 @@ export function HomePage() {
             zIndex: 2,
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
-            gap: '48px',
+            gap: 'clamp(28px, 5vw, 48px)',
             alignItems: 'center',
           }}
         >
-          <div ref={heroCopyRef} style={{ display: 'grid', gap: '22px', justifyItems: 'start' }}>
+          <div ref={heroCopyRef} style={{ display: 'grid', gap: '20px', justifyItems: 'start' }}>
             <span className="eyebrow">
               <ScrambleText text="FDM · 18YO FOUNDER & CEO · IT + GROWTH" />
             </span>
 
-            <h1 className="display" style={{ fontSize: 'clamp(36px, 5.1vw, 70px)' }}>
+            <h1 className="display" style={{ fontSize: 'clamp(30px, 7.8vw, 70px)' }}>
               <SplitLineReveal lines={['Code & Revenue', 'Engineered To']} as="span" />
               <span style={{ display: 'block', marginTop: '4px' }}>
                 <CyclingWord words={['Convert.', 'Rank #1.', 'Scale.']} />
@@ -289,14 +306,7 @@ export function HomePage() {
             <div
               role="tablist"
               aria-label="Switch Capability Pillar"
-              style={{
-                display: 'inline-flex',
-                padding: '5px',
-                borderRadius: '999px',
-                background: 'var(--bg-elevated)',
-                border: '1px solid var(--border-subtle)',
-                gap: '4px',
-              }}
+              className="fdm-tablist"
             >
               <button
                 type="button"
@@ -304,7 +314,7 @@ export function HomePage() {
                 aria-selected={deckMode === 'it'}
                 onClick={() => setDeckMode('it')}
                 className={`btn ${deckMode === 'it' ? 'btn--primary' : 'btn--glass'}`}
-                style={{ minHeight: '44px', padding: '0 20px', fontSize: '13px', border: 'none' }}
+                style={{ flex: '1 1 auto', minHeight: '44px', padding: '0 16px', fontSize: '13px', border: 'none' }}
               >
                 IT Engineering (8)
               </button>
@@ -314,7 +324,7 @@ export function HomePage() {
                 aria-selected={deckMode === 'marketing'}
                 onClick={() => setDeckMode('marketing')}
                 className={`btn ${deckMode === 'marketing' ? 'btn--primary' : 'btn--glass'}`}
-                style={{ minHeight: '44px', padding: '0 20px', fontSize: '13px', border: 'none' }}
+                style={{ flex: '1 1 auto', minHeight: '44px', padding: '0 16px', fontSize: '13px', border: 'none' }}
               >
                 Digital Marketing (8)
               </button>
@@ -384,21 +394,12 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Right Interactive Service List with Quick Spec Modal Trigger */}
-            <div style={{ display: 'grid', gap: '8px' }}>
+            {/* Right Interactive Service List with Quick Spec Modal Trigger (Mobile Safe Wrap) */}
+            <div style={{ display: 'grid', gap: '8px', minWidth: 0 }}>
               {spotlightList.map((item) => (
                 <div
                   key={item.slug}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '14px',
-                    padding: '14px 16px',
-                    borderRadius: '14px',
-                    background: 'rgba(255, 255, 255, 0.025)',
-                    border: '1px solid var(--border-subtle)',
-                  }}
+                  className="fdm-spotlight-row"
                 >
                   <Link
                     to={`/services/${item.slug}`}
@@ -408,20 +409,20 @@ export function HomePage() {
                       gap: '12px',
                       minHeight: '46px',
                       textDecoration: 'none',
-                      flex: 1,
+                      flex: '1 1 200px',
                       minWidth: 0,
                     }}
                   >
                     <ServiceIcon name={item.iconName} size={20} />
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontWeight: 700, fontSize: '15px', color: 'var(--text-pure)' }}>{item.title}</div>
-                      <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>
                         {item.heroMetric} · {item.stack.slice(0, 3).join(', ')}
                       </div>
                     </div>
                   </Link>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, marginLeft: 'auto' }}>
                     <button
                       type="button"
                       onClick={() => setPreviewService(item)}
@@ -486,15 +487,15 @@ export function HomePage() {
           <div style={{ position: 'relative' }}>
             <ExecutionSnakeSvg />
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '18px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: '18px' }}>
               {SITE.processSteps.map((st) => (
-                <div key={st.step} className="js-reveal-item glass-panel" style={{ padding: '26px', borderRadius: 'var(--radius-m)' }}>
+                <TiltGlassCard key={st.step} className="js-reveal-item" style={{ padding: '26px', borderRadius: 'var(--radius-m)' }}>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, color: 'var(--accent-bright)', marginBottom: '10px' }}>
                     PHASE {st.step}
                   </div>
                   <h3 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '8px' }}>{st.title}</h3>
                   <p style={{ fontSize: '14.5px', color: 'var(--text-muted)' }}>{st.desc}</p>
-                </div>
+                </TiltGlassCard>
               ))}
             </div>
           </div>
@@ -503,7 +504,7 @@ export function HomePage() {
 
       {/* 8. GROWTH METRICS (SPRING COUNTERS) */}
       <section className="js-reveal-band" style={{ paddingBlock: '72px', borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '28px' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '28px' }}>
           {SITE.stats.map((s) => (
             <div key={s.label} className="js-reveal-item" style={{ display: 'grid', gap: '6px' }}>
               <div className="display" style={{ fontSize: 'clamp(36px, 4.5vw, 56px)', color: 'var(--accent-bright)' }}>
@@ -540,7 +541,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div ref={gridRef} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(285px, 1fr))', gap: '18px' }}>
+          <div ref={gridRef} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 285px), 1fr))', gap: '18px' }}>
             {visibleServices.map((service) => (
               <TiltServiceCard key={service.slug} to={`/services/${service.slug}`}>
                 <div style={{ position: 'relative', zIndex: 1, display: 'grid', gap: '14px' }}>
@@ -608,7 +609,7 @@ export function HomePage() {
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '16.5px', maxWidth: '52ch' }}>{SITE.founder.bio}</p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', width: '100%' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '12px', width: '100%' }}>
               {['React / Next.js / Three.js', 'GSAP & WebGL VFX', 'AI Agents & Automation', 'Technical SEO, GEO & Ads'].map((item) => (
                 <div key={item} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14.5px' }}>
                   <CheckCircle2 size={16} color="#ff7a00" />

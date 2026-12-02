@@ -20,7 +20,7 @@ export function Footer() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
             gap: '40px',
             paddingBottom: '48px',
             borderBottom: '1px solid var(--border-subtle)',

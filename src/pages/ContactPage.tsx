@@ -245,7 +245,7 @@ export function ContactPage() {
                   <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aarav Patel" style={fieldStyle} />
                 </label>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '14px' }}>
                   <label style={{ display: 'grid', gap: '6px', fontSize: '13px', fontWeight: 600 }}>
                     Phone / WhatsApp
                     <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98..." style={fieldStyle} />
