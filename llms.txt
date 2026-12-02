@@ -1,0 +1,31 @@
+# Fenil Digital Marketing (FDM) — All-In-One Digital Solutions
+
+> Founded by 18-year-old Founder & CEO Fenil Limbachiya. Full-stack IT Engineering + Performance Digital Marketing studio.
+> Phone: +91 82000 95497 | Email: fdimond423@gmail.com
+
+## Core Pages
+- Home: /
+- About Us (Founder Fenil Limbachiya): /about
+- All Services Hub: /services
+- Contact & Project Scoping: /contact
+- HTML Sitemap & SEO Authority Hub: /sitemap
+
+## IT Services (8 Dedicated Pages)
+- Custom Web Development: /services/custom-web-development
+- 3D & GSAP Interactive Websites: /services/3d-interactive-websites
+- Mobile App Development (iOS & Android): /services/mobile-app-development
+- SaaS & MVP Engineering: /services/saas-mvp-engineering
+- E-Commerce & Shopify Systems: /services/ecommerce-shopify-development
+- AI Automation & Custom Agents: /services/ai-automation-agents
+- Cloud, DevOps & Cybersecurity: /services/cloud-devops-cybersecurity
+- UI/UX & Design Systems: /services/ui-ux-design-systems
+
+## Digital Marketing Services (8 Dedicated Pages)
+- Technical SEO & AI/GEO Optimization: /services/technical-seo-geo-optimization
+- Google & Meta Performance Ads: /services/google-meta-performance-ads
+- Social Media & Viral Reels Growth: /services/social-media-reels-growth
+- Content Marketing & Conversion Funnels: /services/content-marketing-conversion-funnels
+- CRO, GA4 & Server-Side Tracking: /services/cro-ga4-server-tracking
+- Motion Graphics & Video Ad Production: /services/motion-graphics-video-ads
+- Local SEO & Google Business Profile: /services/local-seo-gbp-dominance
+- Digital PR & White-Hat Authority Backlinks: /services/digital-pr-authority-backlinks
